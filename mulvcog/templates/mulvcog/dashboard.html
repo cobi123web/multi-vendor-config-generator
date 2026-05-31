@@ -1,0 +1,49 @@
+{% extends 'mulvcog/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4"><i class="fas fa-chart-line"></i> Dashboard</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Total Devices</div>
+            <div class="card-body"><h1 class="card-title">{{ total_mulvcog }}</h1></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Vendors</div>
+            <div class="card-body"><h1 class="card-title">{{ vendor_count }}</h1></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Quick Actions</div>
+            <div class="card-body"><a href="{% url 'mulvcog:device_create' %}" class="btn btn-light">+ Add Device</a></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card"><div class="card-header">Devices by Vendor</div><div class="card-body">
+            <ul class="list-group">
+                {% for vendor, count in device_count_by_vendor.items %}
+                <li class="list-group-item d-flex justify-content-between">{{ vendor }}<span class="badge bg-secondary">{{ count }}</span></li>
+                {% empty %}<li class="list-group-item">No vendors yet</li>{% endfor %}
+            </ul>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card"><div class="card-header">Recent devices</div><div class="card-body">
+            <ul class="list-group">
+                {% for device in recent_mulvcog %}
+                <li class="list-group-item"><a href="{% url 'mulvcog:device_detail' device.id %}">{{ device.name }}</a> <span class="vendor-badge vendor-{{ device.vendor.code }}">{{ device.vendor.name }}</span></li>
+                {% empty %}<li class="list-group-item">No devices yet. <a href="{% url 'mulvcog:device_create' %}">Create one</a></li>{% endfor %}
+            </ul>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

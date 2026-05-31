@@ -1,0 +1,17 @@
+{% extends 'mulvcog/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Quick Generate{% endblock %}
+{% block content %}
+<div class="row"><div class="col-md-8 mx-auto"><div class="card"><div class="card-header"><h3><i class="fas fa-bolt"></i> Quick Generate (No Database)</h3></div><div class="card-body">
+    <form method="post">{% csrf_token %}
+        <div class="mb-3"><label class="form-label">Vendor</label><select name="vendor" class="form-select" required><option value="cisco">Cisco</option><option value="juniper">Juniper</option><option value="arista">Arista</option></select></div>
+        <div class="mb-3"><label class="form-label">Device Name</label><input type="text" name="name" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Model</label><input type="text" name="model" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Management IP</label><input type="text" name="mgmt_ip" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Interfaces (JSON)</label><textarea name="interfaces" rows="4" class="form-control font-monospace">{}</textarea></div>
+        <div class="mb-3"><label class="form-label">VLANs (JSON)</label><textarea name="vlans" rows="3" class="form-control font-monospace">[]</textarea></div>
+        <div class="mb-3"><label class="form-label">Routing (JSON)</label><textarea name="routing" rows="3" class="form-control font-monospace">{}</textarea></div>
+        <button type="submit" class="btn btn-success"><i class="fas fa-cogs"></i> Generate & Download</button>
+    </form>
+</div></div></div></div>
+{% endblock %}

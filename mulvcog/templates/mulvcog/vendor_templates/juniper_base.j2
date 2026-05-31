@@ -1,0 +1,11 @@
+/*
+ * Device: {{ device.name }}
+ */
+set system host-name {{ device.name }}
+{% for vlan in device.vlans %}
+set vlans {{ vlan.name }} vlan-id {{ vlan.id }}
+{% endfor %}
+{% for iface, data in device.interfaces.items %}
+set interfaces {{ iface|to_juniper_interface }} unit 0 family inet address {{ data.ip }}
+{% endfor %}
+commit

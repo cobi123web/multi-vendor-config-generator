@@ -1,0 +1,20 @@
+!
+! Device: {{ device.name }}
+! Model: {{ device.model }}
+!
+hostname {{ device.name }}
+!
+{% for vlan in device.vlans %}
+vlan {{ vlan.id }}
+ name {{ vlan.name }}
+!
+{% endfor %}
+{% for iface, data in device.interfaces.items %}
+interface {{ iface }}
+{% if data.description %} description {{ data.description }}{% endif %}
+{% if data.ip %} ip address {{ data.ip.split('/')[0] }} {{ data.ip.split('/')[1]|to_cisco_netmask }}{% endif %}
+ no shutdown
+!
+{% endfor %}
+!
+end

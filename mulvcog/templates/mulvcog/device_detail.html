@@ -1,0 +1,14 @@
+{% extends 'mulvcog/base.html' %}
+{% block title %}{{ device.name }}{% endblock %}
+{% block content %}
+<div class="card"><div class="card-header"><h3>{{ device.name }} <span class="vendor-badge vendor-{{ device.vendor.code }}">{{ device.vendor.name }}</span></h3></div><div class="card-body">
+    <p><strong>Model:</strong> {{ device.model }}</p><p><strong>Management IP:</strong> {{ device.mgmt_ip }}</p><p><strong>Loopback:</strong> {{ device.loopback_ip|default:"Not set" }}</p>
+    <p><strong>Created:</strong> {{ device.created_at }}</p><hr>
+    <h5>Interfaces (JSON)</h5><pre>{{ device.interfaces|pprint }}</pre>
+    <h5>VLANs (JSON)</h5><pre>{{ device.vlans|pprint }}</pre>
+    <h5>Routing (JSON)</h5><pre>{{ device.routing|pprint }}</pre>
+    <a href="{% url 'mulvcog:generate_config' device.id %}" class="btn btn-success"><i class="fas fa-cogs"></i> Generate Config</a>
+    <a href="{% url 'mulvcog:device_edit' device.id %}" class="btn btn-warning">Edit</a>
+    <a href="{% url 'mulvcog:device_delete' device.id %}" class="btn btn-danger">Delete</a>
+</div></div>
+{% endblock %}

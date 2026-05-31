@@ -1,0 +1,20 @@
+{% extends 'mulvcog/base.html' %}
+{% block title %}mulvcog{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-server"></i> Network mulvcog</h1>
+    <a href="{% url 'mulvcog:device_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Device</a>
+</div>
+<table class="table table-striped table-hover">
+    <thead><tr><th>Name</th><th>Vendor</th><th>Model</th><th>Management IP</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for device in mulvcog %}
+        <tr>
+            <td>{{ device.name }}</td><td><span class="vendor-badge vendor-{{ device.vendor.code }}">{{ device.vendor.name }}</span></td>
+            <td>{{ device.model }}</td><td>{{ device.mgmt_ip }}</td>
+            <td><a href="{% url 'mulvcog:device_detail' device.id %}" class="btn btn-sm btn-info">View</a> <a href="{% url 'mulvcog:device_edit' device.id %}" class="btn btn-sm btn-warning">Edit</a> <a href="{% url 'mulvcog:generate_config' device.id %}" class="btn btn-sm btn-success">Generate</a></td>
+        </tr>
+        {% empty %}<tr><td colspan="5">No mulvcog yet. <a href="{% url 'mulvcog:device_create' %}">Add one</a></td></tr>{% endfor %}
+    </tbody>
+</table>
+{% endblock %}

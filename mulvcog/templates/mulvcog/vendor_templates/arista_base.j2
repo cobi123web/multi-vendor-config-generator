@@ -1,0 +1,19 @@
+!
+! Device: {{ device.name }}
+!
+hostname {{ device.name }}
+!
+{% for vlan in device.vlans %}
+vlan {{ vlan.id }}
+ name {{ vlan.name }}
+!
+{% endfor %}
+{% for iface, data in device.interfaces.items %}
+interface {{ iface }}
+{% if data.description %} description {{ data.description }}{% endif %}
+{% if data.ip %} ip address {{ data.ip }}{% endif %}
+ no shutdown
+!
+{% endfor %}
+!
+write memory

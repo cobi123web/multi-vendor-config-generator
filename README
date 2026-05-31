@@ -1,3 +1,48 @@
-Username:Collins
-Email Address:mulvcog@admin.com
-Password:Collins1611
+# Multi-Vendor Network Configuration Generator
+
+A Django-based web application that generates device configurations for multiple network vendors (Cisco, Juniper, Arista) from a single source of truth.
+
+## Features
+
+- Generate configurations for Cisco IOS, Juniper JunOS, and Arista EOS
+- Web-based interface with Bootstrap 5
+- JSON-based device configuration input
+- Real-time configuration preview
+- Download configurations as .cfg or .txt files
+- REST API for programmatic access
+- Admin interface for managing devices
+
+## Technology Stack
+
+- Django 4.2
+- Jinja2 3.1
+- Bootstrap 5
+- SQLite (development) / PostgreSQL (production)
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/multi-vendor-config-gen.git
+
+# Navigate to project
+cd multi-vendor-config-gen
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run migrations
+python manage.py makemigrations
+python manage.py migrate
+
+# Create superuser
+python manage.py createsuperuser
+
+# Run server
+python manage.py runserver
